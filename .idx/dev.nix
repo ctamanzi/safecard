@@ -9,7 +9,9 @@
     pkgs.maven
   ];
   # Sets environment variables in the workspace
-  env = {};
+  env = {
+    GEMINI_API_KEY = "AIzaSyCQocLMu2h85Qq0JX-ryVpMcnhMTeXYnoQ"; # <--- ADD YOUR API KEY HERE
+  };
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
@@ -23,7 +25,8 @@
       };
       # Runs when a workspace is (re)started
       onStart = {
-        run-server = "PORT=3000 mvn spring-boot:run";
+        # Starts the Spring Boot application on the default port 8080
+        run-server = "mvn spring-boot:run";
       };
     };
   };
